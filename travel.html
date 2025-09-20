@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Travel Booking Form</title>
+</head>
+<body>
+  <form>
+    <center>
+    <h1>TRAVEL AGENCY</h1>
+    Name: <input type="text" name="name"><br><br>
+    Email: <input type="email" name="email"><br><br>
+    Phone: <input type="tel" name="phone" pattern="[0-9]{10}" required
+             title="Enter a 10-digit phone number"><br><br>
+    travel Date: <input type="date" date="date"><br><br>
+    return Date: <input type="date" date="date"><br><br>
+    Destination: <input type="text" destination="destination"><br></br>
+    Number of Travelers:  <input type="number" no of travelers="no of travelers"><br><br>
+    <button type="submit">Submit</button>
+    </center>
+    <script>
+  function validateDates(event) {
+    const travelDate = new Date(document.getElementById("travelDate").value);
+    const returnDate = new Date(document.getElementById("returnDate").value);
+
+    if (returnDate <= travelDate) {
+      alert("Return date must be after travel date.");
+      event.preventDefault(); 
+    }
+  }
+</script>
+
+  </form>
+</body>
+</html>
